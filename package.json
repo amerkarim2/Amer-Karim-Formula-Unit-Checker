@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-formula-unit-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Formula unit checker: does each side of a physics formula carry the same units, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
