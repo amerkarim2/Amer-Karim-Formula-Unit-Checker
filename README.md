@@ -5,7 +5,7 @@ using the dimensions of mass, length, time, current, temperature, amount and
 luminous intensity. It is the fastest way to catch a formula you have remembered
 wrongly.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Formula-Unit-Checker/>
+Live page: <https://amerkarim2.github.io/Amer-Karim-Formula-Unit-Checker/>
 
 ## How to use it
 
@@ -48,7 +48,7 @@ for unknown symbols and unfinished input.
 ## Run it
 
 ```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Formula-Unit-Checker.git
+git clone https://github.com/amerkarim2/Amer-Karim-Formula-Unit-Checker.git
 cd Amer-Karim-Formula-Unit-Checker
 node --test        # 11 tests, Node 18 or newer
 ```
