@@ -68,7 +68,7 @@
         i = k; continue;
       }
       if ('+-*/^()'.indexOf(c) >= 0) { t.push({ k: c }); i++; continue; }
-      throw new Error('حرف غير متوقع "' + c + '"');
+      throw new Error('unexpected character "' + c + '"');
     }
     return t;
   }
@@ -81,7 +81,7 @@
     function peek() { return toks[pos]; }
     function eat(k) {
       var t = toks[pos];
-      if (!t || t.k !== k) throw new Error('المتوقع "' + k + '"' + (t ? ' لكن اللي موجود "' + (t.v !== undefined ? t.v : t.k) + '"' : ' عند آخر الصيغة'));
+      if (!t || t.k !== k) throw new Error('expected "' + k + '"' + (t ? ' but found "' + (t.v !== undefined ? t.v : t.k) + '"' : ' at the end'));
       pos++;
       return t;
     }
@@ -91,7 +91,7 @@
         var op = toks[pos++].k;
         var right = term();
         if (!same(left.dims, right.dims)) {
-          throw new Error((op === '+' ? 'مينفعش نجمع ' : 'مينفعش نطرح ') + dimsText(left.dims) + ' و' + dimsText(right.dims));
+          throw new Error('cannot ' + (op === '+' ? 'add' : 'subtract') + ' ' + dimsText(left.dims) + ' and ' + dimsText(right.dims));
         }
         left = { dims: left.dims, factor: op === '+' ? left.factor + right.factor : left.factor - right.factor };
       }
@@ -118,7 +118,7 @@
       if (peek() && peek().k === '^') {
         pos++;
         var e = unary(); // so s^-1 and s^(-1) both work
-        if (!isDimensionless(e.dims)) throw new Error('الأس لازم يكون رقم عادي');
+        if (!isDimensionless(e.dims)) throw new Error('the exponent must be a plain number');
         var n = e.factor;
         return { dims: scale(base.dims, n), factor: Math.pow(base.factor, n) };
       }
@@ -126,7 +126,7 @@
     }
     function atom() {
       var t = peek();
-      if (!t) throw new Error('الصيغة خلصت بدري');
+      if (!t) throw new Error('the formula ends too early');
       if (t.k === '(') { pos++; var v = expr(); eat(')'); return v; }
       if (t.k === 'num') { pos++; return { dims: zero(), factor: t.v }; }
       if (t.k === 'id') {
@@ -137,7 +137,7 @@
           var arg = expr();
           eat(')');
           if (name === 'sqrt') return { dims: scale(arg.dims, 0.5), factor: Math.sqrt(Math.abs(arg.factor)) };
-          if (!isDimensionless(arg.dims)) throw new Error(name + '() محتاجة مقدار بلا وحدة، لكن اللي موجود ' + dimsText(arg.dims));
+          if (!isDimensionless(arg.dims)) throw new Error(name + '() needs a dimensionless argument, but got ' + dimsText(arg.dims));
           return { dims: zero(), factor: 1 };
         }
         if (Object.prototype.hasOwnProperty.call(vars, name)) {
@@ -146,12 +146,12 @@
         }
         var e2 = unitEntry(name);
         if (e2) return { dims: e2[0].slice(), factor: e2[1] };
-        throw new Error('رمز غير معروف "' + name + '" (اعطيه وحدة، أو استخدم وحدة معروفة)');
+        throw new Error('unknown symbol "' + name + '" (give it a unit, or use a known unit)');
       }
-      throw new Error('غير متوقع "' + (t.v !== undefined ? t.v : t.k) + '"');
+      throw new Error('unexpected "' + (t.v !== undefined ? t.v : t.k) + '"');
     }
     var out = expr();
-    if (pos !== toks.length) throw new Error('فيه كلام زيادة بعد الصيغة');
+    if (pos !== toks.length) throw new Error('unexpected trailing text in the formula');
     return out;
   }
 
