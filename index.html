@@ -167,7 +167,7 @@ $('btnPresets').onclick = function(){
       '<br><span style="color:#9aa3b5">' + (r.ok ? (r.leftText + ' مقابل ' + r.rightText) : r.reason) + '</span></td></tr>';
   }
   $('outPresets').innerHTML = h + '</table>';
-  var note = '<p style="color:#9aa3b5;font-size:13px">تطابقت ' + passed + ' من ' + cases.length + ' صيغة، والأخيرتان مقصودتان للفشل.</p>';
+  var note = '<p style="color:#9aa3b5;font-size:13px">الصيغ المتسقة: ' + passed + ' من ' + cases.length + '، والأخيرتان مقصودتان للفشل.</p>';
   $('outPresets').innerHTML += note;
 };
 </script>
