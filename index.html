@@ -1,83 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Formula Unit Checker</title>
+<title>عامر كريم — فاحص وحدات الصيغ | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff;--good:#4ade80;--bad:#ff8a8a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,Tahoma,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
 main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h2{font-size:16px;margin:0 0 4px}
-.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px;flex:1 1 220px}
-input,textarea{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;font-family:inherit}
-input{width:100%}
-textarea{width:100%;min-height:96px}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-button.ghost{background:#232838;color:var(--txt)}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,textarea{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:260px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit}
+button.ghost{background:#20242f;color:var(--txt);font-weight:500}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
-.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.out td:first-child{color:var(--dim);width:34%}
-.good{color:var(--good);font-weight:600}
-.bad{color:var(--bad);font-weight:600}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:44%}
+.out td:last-child{direction:ltr;text-align:right}
 .err{color:var(--bad)}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <header>
-  <h1>Formula Unit Checker</h1>
-  <p>Type a physics formula and the units of each symbol. The checker works out the units of both sides and tells you whether the formula can be right. Built for the Egyptian Thanawiya physics course by Amer Karim.</p>
+  <h1>فاحص وحدات الصيغ</h1>
+  <p>اكتب صيغة فيزيائية ووحدات كل رمز فيها، ويحسب الفاحص وحدات الجانبين ويخبرك هل يمكن أن تكون الصيغة صحيحة. إعداد المهندس عامر كريم لمقرر الفيزياء في الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Check a formula</h2>
-    <p class="hint">Write the two sides separately. Symbols can be units already (m, s, kg, N, J, W, Pa, V, A, Ohm, C, F, T, Wb, Hz) or your own variables listed with a unit each.</p>
+    <h2>١. افحص صيغة</h2>
+    <p class="hint">اكتب الجانبين منفصلين. يمكن أن تكون الرموز وحدات جاهزة <span class="ltr">(m, s, kg, N, J, W, Pa, V, A, Ohm, C, F, T, Wb, Hz)</span> أو متغيراتك مع وحدة لكل واحد.</p>
     <div class="row">
-      <label>Left side<input id="lhs" type="text" value="v"></label>
-      <label>Right side<input id="rhs" type="text" value="u + a*t"></label>
+      <label>الجانب الأيسر<input id="lhs" type="text" value="v"></label>
+      <label>الجانب الأيمن<input id="rhs" type="text" value="u + a*t"></label>
     </div>
-    <label style="margin-top:10px">Variables and their units, one per line as name=unit
-      <textarea id="vars">v=m/s
+    <label style="margin-top:10px">المتغيرات ووحداتها، سطر لكل متغير على صورة الاسم=الوحدة
+      <textarea id="vars" rows="5">v=m/s
 u=m/s
 a=m/s^2
 t=s</textarea>
     </label>
     <div class="row" style="margin-top:10px">
-      <button id="btnCheck">Check the formula</button>
-      <button id="btnExamples" class="ghost">Load an example</button>
+      <button id="btnCheck">افحص الصيغة</button>
+      <button id="btnExamples" class="ghost">حمّل مثالًا</button>
     </div>
     <div class="out" id="outCheck"></div>
     <div class="out" id="outExamples"></div>
   </section>
 
   <section class="card">
-    <h2>2. Units of one expression</h2>
-    <p class="hint">Useful on its own: type any expression of units and see what it comes to. sqrt(), and products, quotients and powers all work.</p>
+    <h2>٢. وحدات مقدار واحد</h2>
+    <p class="hint">مفيد وحده: اكتب أي مقدار من الوحدات واعرف ناتجه. تعمل <span class="ltr">sqrt()</span> والضرب والقسمة والأسس.</p>
     <div class="row">
-      <label>Expression<input id="expr" type="text" value="J/(kg*K)"></label>
-      <button id="btnUnit">Work out the units</button>
+      <label>المقدار<input id="expr" type="text" value="J/(kg*K)"></label>
+      <button id="btnUnit">احسب الوحدات</button>
     </div>
     <div class="out" id="outUnit"></div>
   </section>
 
   <section class="card">
-    <h2>3. Check the standard formulas</h2>
-    <p class="hint">Runs the formulas from the Thanawiya course through the checker: the ones that should pass and two that should fail, so you can see it catch a real mistake.</p>
-    <button id="btnPresets">Run the check</button>
+    <h2>٣. افحص الصيغ المقررة</h2>
+    <p class="hint">يمرّر صيغ مقرر الثانوية على الفاحص: التي يجب أن تنجح واثنتان يجب أن تفشل، لترى كيف يكتشف خطأً حقيقيًا.</p>
+    <button id="btnPresets">شغّل الفحص</button>
     <div class="out" id="outPresets"></div>
   </section>
 </main>
-<footer>Amer Karim · dimensional analysis tool · units are compared as powers of kg, m, s, A, K, mol and cd.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · أداة التحليل البُعدي · تُقارن الوحدات كقوى للوحدات <span class="ltr">kg, m, s, A, K, mol, cd</span>.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -103,26 +102,26 @@ function parseVars(text){
 }
 
 var EXAMPLES = [
-  { name: 'Speed from acceleration', lhs: 'v', rhs: 'u + a*t', vars: 'v=m/s\nu=m/s\na=m/s^2\nt=s' },
-  { name: 'Second law', lhs: 'F', rhs: 'm*a', vars: 'F=N\nm=kg\na=m/s^2' },
-  { name: 'Work', lhs: 'W', rhs: 'F*d', vars: 'W=J\nF=N\nd=m' },
-  { name: 'Kinetic energy', lhs: 'E', rhs: '0.5*m*v^2', vars: 'E=J\nm=kg\nv=m/s' },
-  { name: 'Ohm law', lhs: 'V', rhs: 'I*R', vars: 'V=V\nI=A\nR=Ohm' },
-  { name: 'Heating', lhs: 'Q', rhs: 'm*c*dT', vars: 'Q=J\nm=kg\nc=J/(kg*K)\ndT=K' }
+  { name: 'السرعة من العجلة', lhs: 'v', rhs: 'u + a*t', vars: 'v=m/s\nu=m/s\na=m/s^2\nt=s' },
+  { name: 'القانون الثاني لنيوتن', lhs: 'F', rhs: 'm*a', vars: 'F=N\nm=kg\na=m/s^2' },
+  { name: 'الشغل', lhs: 'W', rhs: 'F*d', vars: 'W=J\nF=N\nd=m' },
+  { name: 'طاقة الحركة', lhs: 'E', rhs: '0.5*m*v^2', vars: 'E=J\nm=kg\nv=m/s' },
+  { name: 'قانون أوم', lhs: 'V', rhs: 'I*R', vars: 'V=V\nI=A\nR=Ohm' },
+  { name: 'التسخين', lhs: 'Q', rhs: 'm*c*dT', vars: 'Q=J\nm=kg\nc=J/(kg*K)\ndT=K' }
 ];
 var exampleIndex = 0;
 
 $('btnCheck').onclick = function(){
   var pv = parseVars($('vars').value);
-  if (pv.bad.length) { fail($('outCheck'), 'These lines are not name=unit: ' + pv.bad.join(' ; ')); return; }
+  if (pv.bad.length) { fail($('outCheck'), 'هذه السطور ليست على صورة الاسم=الوحدة: ' + pv.bad.join(' ; ')); return; }
   var r = DimLib.checkFormula(String($('lhs').value), String($('rhs').value), pv.vars);
-  if (!r.ok) { fail($('outCheck'), 'Could not read the ' + r.side + ' side: ' + r.reason); return; }
+  if (!r.ok) { fail($('outCheck'), 'تعذّرت قراءة الجانب ' + (r.side === 'left' ? 'الأيسر' : 'الأيمن') + ': ' + r.reason); return; }
   table($('outCheck'), [
-    ['Formula', $('lhs').value + ' = ' + $('rhs').value],
-    ['Units of the left side', r.leftText],
-    ['Units of the right side', r.rightText],
-    ['Verdict', r.same ? '<span class="good">the units match</span>' : '<span class="bad">the units do not match</span>'],
-    ['What that means', r.same ? 'the formula is dimensionally possible' : 'one side must be wrong, or a factor is missing']
+    ['الصيغة', $('lhs').value + ' = ' + $('rhs').value],
+    ['وحدات الجانب الأيسر', r.leftText],
+    ['وحدات الجانب الأيمن', r.rightText],
+    ['الحكم', r.same ? '<span class="good">الوحدات متطابقة</span>' : '<span class="bad">الوحدات غير متطابقة</span>'],
+    ['معنى ذلك', r.same ? 'الصيغة ممكنة بُعديًا' : 'أحد الجانبين خطأ، أو ينقص معامل']
   ]);
 };
 
@@ -134,11 +133,11 @@ $('btnExamples').onclick = function(){
   $('vars').value = ex.vars;
   var r = DimLib.checkFormula(ex.lhs, ex.rhs, parseVars(ex.vars).vars);
   table($('outExamples'), [
-    ['Example loaded', ex.name],
-    ['Formula', ex.lhs + ' = ' + ex.rhs],
-    ['Verdict', (r.ok && r.same) ? '<span class="good">units match</span>' : '<span class="bad">units do not match</span>'],
-    ['Left', r.ok ? r.leftText : '—'],
-    ['Right', r.ok ? r.rightText : '—']
+    ['المثال المحمّل', ex.name],
+    ['الصيغة', ex.lhs + ' = ' + ex.rhs],
+    ['الحكم', (r.ok && r.same) ? '<span class="good">الوحدات متطابقة</span>' : '<span class="bad">الوحدات غير متطابقة</span>'],
+    ['الجانب الأيسر', r.ok ? r.leftText : '—'],
+    ['الجانب الأيمن', r.ok ? r.rightText : '—']
   ]);
 };
 
@@ -146,16 +145,16 @@ $('btnUnit').onclick = function(){
   var u = DimLib.parseUnit(String($('expr').value));
   if (!u.ok) { fail($('outUnit'), u.reason); return; }
   table($('outUnit'), [
-    ['Expression', $('expr').value],
-    ['Units', u.text],
-    ['In SI base units', u.factor === 1 ? 'no extra factor' : 'a factor of ' + u.factor]
+    ['المقدار', $('expr').value],
+    ['الوحدات', u.text],
+    ['بوحدات النظام الدولي الأساسية', u.factor === 1 ? 'بلا معامل إضافي' : 'بمعامل ' + u.factor]
   ]);
 };
 
 $('btnPresets').onclick = function(){
   var cases = EXAMPLES.concat([
-    { name: 'Wrong: force as m*a^2', lhs: 'F', rhs: 'm*a^2', vars: 'F=N\nm=kg\na=m/s^2' },
-    { name: 'Wrong: momentum as m*v^2', lhs: 'p', rhs: 'm*v^2', vars: 'p=kg*m/s\nm=kg\nv=m/s' }
+    { name: 'خطأ: القوة على صورة m*a^2', lhs: 'F', rhs: 'm*a^2', vars: 'F=N\nm=kg\na=m/s^2' },
+    { name: 'خطأ: كمية الحركة على صورة m*v^2', lhs: 'p', rhs: 'm*v^2', vars: 'p=kg*m/s\nm=kg\nv=m/s' }
   ]);
   var h = '<table>', passed = 0;
   for (var i = 0; i < cases.length; i++) {
@@ -164,11 +163,11 @@ $('btnPresets').onclick = function(){
     var ok = r.ok && r.same;
     if (ok) passed++;
     h += '<tr><td>' + c.name + '<br><span style="color:#9aa3b5">' + c.lhs + ' = ' + c.rhs + '</span></td><td>' +
-      (ok ? '<span class="good">consistent</span>' : '<span class="bad">not consistent</span>') +
-      '<br><span style="color:#9aa3b5">' + (r.ok ? (r.leftText + ' vs ' + r.rightText) : r.reason) + '</span></td></tr>';
+      (ok ? '<span class="good">متسقة</span>' : '<span class="bad">غير متسقة</span>') +
+      '<br><span style="color:#9aa3b5">' + (r.ok ? (r.leftText + ' مقابل ' + r.rightText) : r.reason) + '</span></td></tr>';
   }
   $('outPresets').innerHTML = h + '</table>';
-  var note = '<p style="color:#9aa3b5;font-size:13px">' + passed + ' of ' + cases.length + ' came out consistent. The last two are meant to fail.</p>';
+  var note = '<p style="color:#9aa3b5;font-size:13px">تطابقت ' + passed + ' من ' + cases.length + ' صيغة، والأخيرتان مقصودتان للفشل.</p>';
   $('outPresets').innerHTML += note;
 };
 </script>

@@ -16,7 +16,7 @@ test("the units the course uses have the right dimensions", () => {
   assert.equal(U.dimsText(U.UNITS.V[0]), "kg·m²·s⁻³·A⁻¹");
   assert.equal(U.dimsText(U.UNITS.F[0]), "kg⁻¹·m⁻²·s⁴·A²");
   assert.equal(U.dimsText(U.UNITS.T[0]), "kg·s⁻²·A⁻¹");
-  assert.equal(U.dimsText(U.UNITS.rad[0]), "no units (a pure number)");
+  assert.equal(U.dimsText(U.UNITS.rad[0]), "بلا وحدات (عدد مجرد)");
 });
 
 test("formulas from the sheet check out", () => {
@@ -51,7 +51,7 @@ test("a formula that does not balance is caught", () => {
     const r = U.checkFormula(lhs, rhs);
     assert.equal(r.ok, true, `${lhs} = ${rhs} should parse`);
     assert.equal(r.same, false, `${lhs} = ${rhs} should not balance`);
-    assert.match(r.verdict, /do not match/);
+    assert.match(r.verdict, /غير متطابقة/);
   }
 });
 
@@ -64,12 +64,12 @@ test("a formula with named quantities", () => {
 });
 
 test("mixing units that do not add is refused with a reason", () => {
-  assert.throws(() => U.parse("m + s"), /cannot add/);
-  assert.throws(() => U.parse("J - N"), /cannot subtract/);
+  assert.throws(() => U.parse("m + s"), /لا يمكن جمع/);
+  assert.throws(() => U.parse("J - N"), /لا يمكن طرح/);
 });
 
 test("the exponent has to be a plain number", () => {
-  assert.throws(() => U.parse("m^s"), /exponent/);
+  assert.throws(() => U.parse("m^s"), /الأس/);
   assert.equal(U.dimsText(U.parse("m^2").dims), "m²");
   assert.equal(U.dimsText(U.parse("s^-1").dims), "s⁻¹", "a negative power is written s^-1");
 });
@@ -77,12 +77,12 @@ test("the exponent has to be a plain number", () => {
 test("square roots halve the dimensions", () => {
   assert.equal(U.dimsText(U.parse("sqrt(m^2)").dims), "m");
   assert.equal(U.dimsText(U.parse("sqrt(N/kg)").dims), "m^(0.5)·s⁻¹", "sqrt of m/s^2 is m^0.5 per second");
-  assert.equal(U.dimsText(U.parse("sqrt(2)").dims), "no units (a pure number)");
+  assert.equal(U.dimsText(U.parse("sqrt(2)").dims), "بلا وحدات (عدد مجرد)");
 });
 
 test("trig functions need a plain number", () => {
   assert.equal(U.parse("sin(rad)").dims.join(","), U.zero().join(","));
-  assert.throws(() => U.parse("sin(m)"), /dimensionless/);
+  assert.throws(() => U.parse("sin(m)"), /بلا وحدات/);
 });
 
 test("reading a unit and its factor to SI", () => {
@@ -101,9 +101,9 @@ test("bad input is refused, not guessed", () => {
   assert.equal(r.side, "right");
   const unknown = U.checkFormula("blah", "N");
   assert.equal(unknown.ok, false);
-  assert.match(unknown.reason, /unknown symbol/);
+  assert.match(unknown.reason, /رمز غير معروف/);
   assert.throws(() => U.parse("m @ s"));
-  assert.throws(() => U.parse("(m"), /expected/);
+  assert.throws(() => U.parse("(m"), /متوقع/);
 });
 
 test("the page loads the same library the tests run", () => {

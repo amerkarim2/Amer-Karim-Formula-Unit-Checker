@@ -7,6 +7,9 @@ wrongly.
 
 Live page: <https://amerkarim2.github.io/Amer-Karim-Formula-Unit-Checker/>
 
+The page is Arabic throughout: heading, labels, hints, card captions, the verdict rows, the preset names
+and every refusal message. Formulas, symbols and units stay Latin, inside left-to-right spans.
+
 ## How to use it
 
 Put the left side and the right side of the formula in the two boxes, and give
